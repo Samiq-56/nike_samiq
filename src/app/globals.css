@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0D0A08;
+    --bg2: #1A1208;
+    --surface: #221A10;
+    --brown-deep: #3D2B1F;
+    --brown-mid: #7B4F2E;
+    --brown-light: #C49A6C;
+    --tan: #E8C99A;
+    --cream: #F5ECD7;
+    --accent: #D4873A;
+    --accent2: #F0C060;
+    --text: #E8DDD0;
+    --muted: #7A6A58;
+  }
+
+  html {
+    background-color: var(--bg);
+    scroll-behavior: smooth;
+    color: var(--text);
+  }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+}
+
+@layer components {
+  .font-bebas {
+    font-family: 'Bebas Neue', cursive;
+  }
+  
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .glass-card {
+    background: var(--surface);
+    border: 1px solid var(--brown-deep);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px rgba(212, 135, 58, 0.2);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brown-deep);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brown-mid);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
